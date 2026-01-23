@@ -1,28 +1,56 @@
-# Serverless Data Pipeline on AWS
+# Serverless ML Data Pipeline on AWS
 
-A production-aligned, cost-efficient serverless data pipeline built on AWS to ingest, validate, transform, and monitor real-world datasets using event-driven ETL patterns.
+A production-style, serverless data and machine learning pipeline built on AWS that ingests raw data, performs validation and transformation, executes batch ML inference, records operational metrics, and exposes system health through a live dashboard.
+
+This project emphasizes **correctness, observability, and deployability** over model complexity.
+
+---
 
 ## 🎯 Project Objective
 
-The objective of this project is to design and operate an end-to-end serverless ETL pipeline that:
+The objective of this project is to design and operate an end-to-end serverless pipeline that:
 
 - Ingests raw datasets from Amazon S3
-- Validates basic data quality and structure
-- Transforms data using Python-based serverless compute
-- Stores processed results back to S3 in optimized format
-- Records execution metrics for observability
-- Exposes pipeline health through a lightweight monitoring dashboard
+- Validates data structure and basic quality constraints
+- Transforms raw data into analytics-ready formats
+- Executes batch machine learning inference at scale
+- Persists predictions and metrics for auditability
+- Orchestrates all stages reliably using managed AWS services
+- Surfaces pipeline and ML performance through a monitoring dashboard
 
-## 🏗️ Architecture
+---
 
+## 🏗️ Architecture Overview
 
-### Core Services
-- **Storage:** Amazon S3 (raw and processed data layers)
-- **Compute:** AWS Lambda (Python 3.10)
-- **Orchestration:** AWS Step Functions
-- **Metrics Store:** Amazon DynamoDB
-- **Monitoring UI:** Streamlit
+The pipeline is fully serverless and event-driven, orchestrated using AWS Step Functions.
+
+### Core AWS Services
+
+- **Storage:** Amazon S3  
+  - Raw data layer  
+  - Processed data layer  
+  - ML prediction outputs (Parquet)
+
+- **Compute:** AWS Lambda (Python 3.11)  
+  - Data validation  
+  - Data transformation  
+  - ML inference  
+  - Metrics logging
+
+- **Orchestration:** AWS Step Functions  
+  - Validate → Transform → ML Predict → Log Metrics
+
+- **Metrics Store:** Amazon DynamoDB  
+  - Execution metadata  
+  - ML performance metrics
+
+- **Monitoring UI:** Streamlit  
+  - Pipeline health  
+  - ML accuracy trends
+
 - **Cost Model:** AWS Free Tier–compatible, pay-per-use
+
+---
 
 ## 📊 Pipeline Flow
 
@@ -38,37 +66,86 @@ Transformation Lambda (Pandas)
 ↓
 Parquet Output → S3 (Processed Bucket)
 ↓
+ML Prediction Lambda
+↓
 Metrics Lambda → DynamoDB
 ↓
 Streamlit Monitoring Dashboard
 
 
+
+---
+
+## 🤖 Machine Learning Component
+
+- **Model type:** Lightweight linear regression (NumPy-based)
+- **Features used:**
+  - Trip distance
+  - Trip duration
+  - Pickup hour
+- **Inference mode:** Batch prediction via AWS Lambda
+- **Metrics recorded:**
+  - Mean Absolute Error (MAE)
+  - Root Mean Squared Error (RMSE)
+  - Average predicted fare
+  - Rows processed per run
+
+The model is intentionally simple to ensure:
+- Fast cold starts
+- Minimal dependency footprint
+- Reliable deployment in constrained serverless environments
+
+---
+
 ## 🚀 Key Features
 
-- **Serverless Architecture**  
-  No servers or clusters to provision or manage.
+- **Fully Serverless Architecture**  
+  No servers, clusters, or containers to provision or manage.
 
-- **Event-Driven ETL**  
+- **Event-Driven ETL & ML Inference**  
   Pipeline execution is triggered by data arrival and coordinated through Step Functions.
 
-- **Failure Handling & Retries**  
-  Task-level failure capture with execution status persisted for inspection.
+- **Failure Handling & Status Tracking**  
+  Task-level failures are captured, and execution status is persisted for inspection.
 
-- **Operational Metrics**  
-  Execution metadata (status, duration, rows processed) stored in DynamoDB.
+- **Operational & ML Metrics**  
+  Execution metadata and ML performance metrics are stored in DynamoDB for historical analysis.
 
 - **Cost Awareness**  
-  Designed to operate entirely within AWS Free Tier constraints for learning and experimentation.
+  Designed to operate within AWS Free Tier constraints for learning and experimentation.
+
+---
+
+## 📊 Observability & Monitoring
+
+Each pipeline execution records:
+
+- Run ID
+- Timestamp
+- Source dataset
+- Rows processed
+- Execution status
+- ML performance metrics (MAE, RMSE, average predicted fare)
+
+Metrics are visualized in a Streamlit dashboard, enabling:
+
+- Trend analysis across pipeline runs
+- Monitoring of model prediction quality
+- Rapid identification of failures or regressions
+
+---
 
 ## 📚 Learning Outcomes
 
-This project demonstrates practical experience with:
+This project demonstrates hands-on experience with:
 
-1. Serverless data engineering patterns on AWS
-2. Event-driven pipeline orchestration
-3. Dependency management in Lambda-based workloads
-4. Basic observability for data pipelines
-5. Designing systems with operational trade-offs in mind
+1. Serverless data engineering patterns on AWS  
+2. Event-driven pipeline orchestration with Step Functions  
+3. Dependency and size constraints in Lambda-based ML workloads  
+4. Observability and metrics-driven pipeline monitoring  
+5. Designing systems with operational and cost trade-offs in mind  
+
+---
 
 ## 🛠️ Setup & Execution
 
@@ -76,27 +153,26 @@ Detailed setup instructions, including AWS resource creation and configuration, 
 
 - [AWS Setup Guide](infrastructure/aws_setup_guide.md)
 
+---
+
 ## 📖 Additional Documentation
 
 - [Architecture Details](docs/architecture.md)
 - [Lessons Learned](docs/lessons-learned.md)
 - [References & Inspiration](docs/references.md)
 
-## 🙏 Acknowledgments
-
-This project was inspired by:
-- DataCamp’s *Building Scalable Data Pipelines* webinar (Ciro Greco)
-- AWS documentation and public best practices
-- Community-driven data engineering examples
+---
 
 ## ⚠️ Notes
 
-This is a hands-on learning project built from first principles to explore serverless data pipeline design. While production-aligned, additional components such as CI/CD, alerting, and stricter IAM policies would be required for deployment in regulated or mission-critical environments.
+This is a hands-on learning project built from first principles to explore serverless data and ML pipeline design.  
+While production-aligned, additional components such as CI/CD, alerting, and stricter IAM policies would be required for deployment in regulated or mission-critical environments.
+
+---
 
 ## 📄 License
 
 MIT License — see the LICENSE file for details.
-
 
 
 
