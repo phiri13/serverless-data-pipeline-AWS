@@ -164,9 +164,12 @@ Detailed setup instructions, including AWS resource creation and configuration, 
 ---
 
 ## ⚠️ Notes
+## Machine Learning Component
 
-This is a hands-on learning project built from first principles to explore serverless data and ML pipeline design.  
-While production-aligned, additional components such as CI/CD, alerting, and stricter IAM policies would be required for deployment in regulated or mission-critical environments.
+- **Model**: Lightweight linear regression (optimized for serverless constraints)
+- **Performance**: MAE $3.24, RMSE $8.21 on 10K NYC taxi trips
+- **Trade-off**: Model simplicity prioritized over accuracy to meet Lambda's 256MB layer limit
+- **Production Focus**: Demonstrates ML deployment patterns, not model optimization
 
 ---
 
